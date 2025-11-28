@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Modal For Event Details</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background:#f4f4f4;
+}
+.container {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+h1 {
+  text-align: center;
+}
+.event-card {
+  padding: 16px;
+  margin-top: 16px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.event-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+.event-date {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+.modal h2 {
+  margin-top: 0;
+}
+.modal p {
+  margin: 8px 0;
+}
+.modal button {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background: #1976d2;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+.modal button:hover {
+  opacity: 0.9;
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script>
+const { useState } = React;
+
+function App() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const eventDetails = {
+    title: "Tech Fest 2025",
+    date: "10 January 2025",
+    time: "10:00 AM",
+    place: "College Auditorium",
+    description: "A full day event with project expo, coding contests and guest talks."
+  };
+
+  function openModal() {
+    setIsOpen(true);
+  }
+
+  function closeModal() {
+    setIsOpen(false);
+  }
+
+  return React.createElement(
+    "div",
+    { className: "container" },
+    React.createElement("h1", null, "Upcoming Events"),
+    React.createElement(
+      "div",
+      { className: "event-card", onClick: openModal },
+      React.createElement("div", { className: "event-title" }, eventDetails.title),
+      React.createElement("div", { className: "event-date" }, eventDetails.date + " | " + eventDetails.time)
+    ),
+    isOpen &&
+      React.createElement(
+        "div",
+        { className: "modal-overlay" },
+        React.createElement(
+          "div",
+          { className: "modal" },
+          React.createElement("h2", null, eventDetails.title),
+          React.createElement("p", null, "Date: " + eventDetails.date),
+          React.createElement("p", null, "Time: " + eventDetails.time),
+          React.createElement("p", null, "Venue: " + eventDetails.place),
+          React.createElement("p", null, eventDetails.description),
+          React.createElement(
+            "button",
+            { onClick: closeModal },
+            "Close"
+          )
+        )
+      )
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(React.createElement(App));
+</script>
+</body>
+</html>
